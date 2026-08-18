@@ -83,7 +83,7 @@ there will be custom integration offering better performance in the future
 along with other hardening for the C standard library implementation.
 
 For Android, only the current generation, actively developed maintenance branch of the Android
-Open Source Project will be supported, which currently means `android16-qpr2-release`.
+Open Source Project will be supported, which currently means `android17-release`.
 
 ## Testing
 
@@ -228,7 +228,7 @@ the size of the empty slab caches and quarantines, saving a lot of memory,
 since those are currently based on the size of the largest size class):
 
     make \
-    N_ARENA=1 \
+    CONFIG_N_ARENA=1 \
     CONFIG_EXTENDED_SIZE_CLASSES=false
 
 The following boolean configuration options are available:
@@ -325,7 +325,7 @@ The following integer configuration options are available:
   deallocation count and active allocations are tracked. See the [section on
   stats](#stats) for more details.
 * `CONFIG_EXTENDED_SIZE_CLASSES`: `true` (default) to control whether small
-  size class go up to 128kiB instead of the minimum requirement for avoiding
+  size classes go up to 128kiB instead of the minimum requirement for avoiding
   memory waste of 16kiB. The option to extend it even further will be offered
   in the future when better support for larger slab allocations is added. See
   the [section on size classes](#size-classes) below for details.
@@ -796,7 +796,7 @@ If stats are enabled, hardened\_malloc keeps track of allocator statistics in
 order to provide implementations of `mallinfo` and `malloc_info`.
 
 On Android, `mallinfo` is used for [mallinfo-based garbage collection
-triggering](https://developer.android.com/preview/features#mallinfo) so
+triggering](https://developer.android.com/about/versions/10/features#mallinfo) so
 hardened\_malloc enables `CONFIG_STATS` by default. The `malloc_info`
 implementation on Android is the standard one in Bionic, with the information
 provided to Bionic via Android's internal extended `mallinfo` API with support
