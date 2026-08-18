@@ -25,7 +25,12 @@ common_cflags = [
     "-DREGION_QUARANTINE_SKIP_THRESHOLD=33554432", // 32MiB
     "-DFREE_SLABS_QUARANTINE_RANDOM_LENGTH=32",
     "-DN_ARENA=1",
-    "-DCONFIG_CLASS_REGION_SIZE=2147483648", 
+    // 512MiB. The slab region reserves CLASS_REGION_SIZE * 2 * N_SIZE_CLASSES
+    // of address space up front, and lagoon runs a 39-bit VA kernel whose
+    // legacy mmap base sits at TASK_SIZE/3 (~170GiB). At 2GiB the 49 extended
+    // size classes ask for 196GiB, the reservation fails and h_malloc aborts
+    // during libc init, which takes out first-stage init and recovery too.
+    "-DCONFIG_CLASS_REGION_SIZE=536870912",
     "-DCONFIG_STATS=true",
     "-DCONFIG_SELF_INIT=false",
 ]
@@ -71,9 +76,6 @@ cc_library {
     product_variables: {
         debuggable: {
             cflags: ["-DCONFIG_LABEL_MEMORY=true"],
-        },
-        device_has_arm_mte: {
-            cflags: ["-DHAS_ARM_MTE", "-march=armv8-a+dotprod+memtag"]
         },
     },
     apex_available: [
